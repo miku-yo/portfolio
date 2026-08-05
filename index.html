@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="業務を整え、事業を支えるオンライン秘書">
-  <title>みく｜業務を整え、事業を支えるオンライン秘書</title>
+  <title>横井みく｜業務を整え、事業を支えるオンライン秘書</title>
   <style>
     :root {
       --ink: #24322d;
@@ -29,6 +29,7 @@
       line-height: 1.8;
       letter-spacing: .02em;
     }
+    body.modal-open { overflow: hidden; }
     a { color: inherit; }
     .wrap { width: min(1080px, calc(100% - 40px)); margin-inline: auto; }
 
@@ -144,11 +145,41 @@
     .case ul { margin: 0; padding-left: 1.2em; color: var(--muted); font-size: .92rem; }
     .case li + li { margin-top: 5px; }
 
-    .work-list { display: grid; gap: 28px; }
-    .work-card { display: grid; grid-template-columns: 1.05fr .95fr; gap: 44px; align-items: center; padding: 42px; border: 1px solid var(--line); border-radius: 30px; background: var(--white); box-shadow: var(--shadow); }
+    .work-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .sample-card {
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: var(--white);
+      box-shadow: 0 12px 34px rgba(45,70,58,.08);
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .sample-card:hover { transform: translateY(-3px); border-color: rgba(53, 86, 72, .28); box-shadow: 0 18px 42px rgba(45,70,58,.12); }
+    .sample-card:focus-visible { outline: 3px solid rgba(80,117,101,.35); outline-offset: 4px; }
+    .sample-thumb { height: 220px; display: grid; place-items: center; padding: 18px; background: linear-gradient(145deg, #dce9df, #f7f4e9); border-bottom: 1px solid var(--line); }
+    .sample-thumb.image { background: #f7faf8; }
+    .sample-thumb.image img { width: 100%; height: 100%; display: block; object-fit: contain; object-position: center; }
+    .sample-thumb.image.contain img { object-fit: contain; background: #f7faf8; }
+    .sample-body { display: flex; flex: 1; flex-direction: column; padding: 24px; }
+    .sample-body .eyebrow { min-height: auto; margin-bottom: 14px; white-space: nowrap; }
+    .sample-body h3 { margin: 0 0 10px; font-size: 1.2rem; line-height: 1.5; }
+    .sample-body p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .sample-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .sample-tag { padding: 4px 10px; border-radius: 999px; background: var(--sage-light); color: var(--green-dark); font-size: .72rem; font-weight: 800; }
+    .sample-open { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 18px; color: var(--green-dark); font-weight: 800; font-size: .92rem; }
+    .sample-open::after { content: "↗"; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sage); }
     .work-visual { min-height: 310px; display: grid; place-items: center; padding: 30px; border-radius: 24px; background: linear-gradient(145deg, #dce9df, #f7f4e9); text-align: center; }
     .work-visual.image { padding: 0; overflow: hidden; background: #fff; border: 1px solid var(--line); }
     .work-visual.image img { width: 100%; height: 100%; min-height: 310px; display: block; object-fit: cover; object-position: left top; }
+    .work-visual.image.contain img { object-fit: contain; padding: 18px; background: #f7faf8; }
     .work-visual .mark { font-family: Georgia, serif; font-size: clamp(3rem, 7vw, 5.6rem); color: var(--green-dark); line-height: 1; }
     .work-visual small { display: block; margin-top: 14px; color: var(--green); font-weight: 800; letter-spacing: .12em; }
     .work-copy h3 { margin: 0 0 14px; font-size: clamp(1.5rem, 3vw, 2.15rem); }
@@ -156,6 +187,46 @@
     .work-copy ul { margin: 0 0 25px; padding-left: 1.2em; color: var(--muted); }
     .work-copy li + li { margin-top: 5px; }
     .small-note { margin-top: 17px !important; font-size: .82rem; }
+    .sample-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      background: rgba(36, 50, 45, .48);
+      backdrop-filter: blur(8px);
+    }
+    .sample-modal.is-open { display: flex; }
+    .modal-card {
+      position: relative;
+      width: min(960px, 100%);
+      max-height: min(86vh, 820px);
+      overflow: auto;
+      padding: 34px;
+      border-radius: 30px;
+      background: var(--white);
+      box-shadow: 0 30px 90px rgba(36,50,45,.28);
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      margin: -12px -12px 12px 16px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--green-dark);
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 34px; align-items: start; clear: both; }
     .sheet-preview { width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: white; box-shadow: 0 12px 30px rgba(45,70,58,.08); text-align: left; }
     .sheet-bar { padding: 14px 17px; background: var(--green-dark); color: white; font-weight: 800; }
     .sheet-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 14px; background: var(--sage-light); }
@@ -185,9 +256,7 @@
     .contact-box { padding: 62px 30px; border-radius: 30px; background: var(--green-dark); color: white; box-shadow: var(--shadow); }
     .contact-box h2 { margin: 0 0 16px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
     .contact-box p { max-width: 650px; margin: 0 auto 28px; color: rgba(255,255,255,.8); }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
     .contact-box .button { border-color: white; background: white; color: var(--green-dark); }
-    .contact-box .button.secondary { background: transparent; color: white; border-color: rgba(255,255,255,.72); }
 
     footer { padding: 34px 0; color: var(--muted); font-size: .82rem; text-align: center; }
 
@@ -195,7 +264,8 @@
       .nav-items .nav-link:not(:last-child) { display: none; }
       .cards, .case-grid, .voices, .troubles, .after-grid { grid-template-columns: 1fr; }
       .cards.two { grid-template-columns: 1fr 1fr; }
-      .work-card { grid-template-columns: 1fr; }
+      .work-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .modal-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
       .pc-only { display: none; }
@@ -204,7 +274,9 @@
       .portrait { width: min(390px, 90%); margin: auto; }
       .cards.two { grid-template-columns: 1fr; }
       section { padding: 66px 0; }
-      .work-card { padding: 24px; }
+      .sample-modal { padding: 16px; align-items: flex-end; }
+      .modal-card { max-height: 90vh; padding: 24px; border-radius: 24px 24px 0 0; }
+      .work-list { grid-template-columns: 1fr; }
       .work-visual { min-height: 230px; }
       .contact-box { padding: 48px 22px; }
     }
@@ -217,7 +289,7 @@
       <div class="nav-items">
         <a class="nav-link" href="#strengths">選ばれる理由</a>
         <a class="nav-link" href="#works">制作事例</a>
-        <a class="nav-link" href="#contact">ご相談はこちら →</a>
+        <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdNeF3Q0_Hl9FY0aCmZoMAJR3YDH5Dg3up3QC7lqr6Nu-EwEQ/viewform" target="_blank" rel="noopener noreferrer">ご相談はこちら →</a>
       </div>
     </nav>
   </header>
@@ -231,7 +303,7 @@
           <p class="lead">個人事業主・中小企業の方を対象に、バックオフィス業務や運営を<br>サポートしています。依頼された作業を代行するだけでなく、散らばった情報やタスクを整理し、業務がスムーズに回る仕組みづくりまで対応します。</p>
           <p class="hero-note">任せて終わりではなく、一緒に整理し、より進めやすい形へ。</p>
           <div class="actions">
-            <a class="button" href="#contact">相談する</a>
+            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdNeF3Q0_Hl9FY0aCmZoMAJR3YDH5Dg3up3QC7lqr6Nu-EwEQ/viewform" target="_blank" rel="noopener noreferrer">相談する</a>
             <a class="button secondary" href="#service">できること</a>
           </div>
         </div>
@@ -384,98 +456,172 @@
           <p>実務経験をもとに、業務整理・運営管理を想定したサンプルを制作しています。</p>
         </div>
         <div class="work-list">
-
-              <!-- 社内ヘルプデスクダッシュボード -->
-  <article class="work-card">
-    <div class="work-visual image">
-      <img
-        src="assets/helpdesk-dashboard.png"
-        alt="社内ヘルプデスクの問い合わせ管理ダッシュボード"
-      >
-    </div>
-
-    <div class="work-copy">
-      <p class="eyebrow">AI / HELPDESK DASHBOARD</p>
-
-      <h3>社内ヘルプデスク｜問い合わせ管理ダッシュボード</h3>
-
-      <p>
-        社内から届く問い合わせを一元管理し、
-        対応状況や優先順位を確認できるダッシュボードを制作しました。
-        AIを活用し、問い合わせ内容の整理や対応判断をサポートします。
-      </p>
-
-      <ul>
-        <li>問い合わせ内容を一覧で管理</li>
-        <li>緊急度・優先度・対応期限の見える化</li>
-        <li>担当者・対応状況・確認待ちの管理</li>
-        <li>未対応・期限超過をダッシュボードで確認</li>
-      </ul>
-
-      <a
-        class="button"
-        href="https://miku-yo.github.io/helpdesk-dashboard/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        デモを見る
-      </a>
-
-      <p class="small-note">
-        ※架空の問い合わせデータを使用した自主制作です。
-      </p>
-    </div>
-  </article>
-          <article class="work-card">
-          <div class="work-visual image">
-              <img src="assets/bloom-base.png" alt="Bloom Base運営ワークスペースの画面">
+          <button class="sample-card" type="button" data-modal-target="discord-sample">
+            <div class="sample-thumb image contain">
+              <img src="assets/discord-notify-thumb.png" alt="GoogleフォームとGmailをDiscordへ自動通知する仕組みの構成図">
             </div>
-            <div class="work-copy">
-              <p class="eyebrow">NOTION / OPERATION DESIGN</p>
-              <h3>Bloom Base｜コミュニティ運営ワークスペース</h3>
-              <p>月例勉強会や交流イベントを継続的に運営する想定で、Notionを使った管理システムを制作しました。</p>
-              <ul>
-                <li>イベントごとの準備・進捗管理</li>
-                <li>繰り返し使えるイベントテンプレート</li>
-                <li>運営マニュアルの一元管理</li>
-                <li>担当者・期限・関連資料の整理</li>
-                <li>引き継ぎやすさを考慮した設計</li>
-              </ul>
-              <a class="button" href="https://app.notion.com/p/Bloom-Base-39be7bce56328133858ad8133c87706d" target="_blank" rel="noopener noreferrer">サンプルを見る</a>
-              <p class="small-note">※架空のコミュニティを想定した自主制作です。</p>
+            <div class="sample-body">
+              <p class="eyebrow">GAS / DISCORD</p>
+              <h3>フォーム・Gmail → Discord 自動通知</h3>
+              <p>講師業のクライアント向けに、フォーム回答とタグ指定したGmailだけをDiscordへ通知する仕組みを構築しました。</p>
+              <div class="sample-meta">
+                <span class="sample-tag">GAS</span>
+                <span class="sample-tag">通知自動化</span>
+                <span class="sample-tag">業務効率化</span>
+              </div>
+              <span class="sample-open">詳細を見る</span>
             </div>
-          </article>
+          </button>
 
-          <article class="work-card">
-            <div class="work-visual">
-              <div class="sheet-preview" aria-label="Bloom Base運営管理表のイメージ">
-                <div class="sheet-bar">Bloom Base｜朝のダッシュボード</div>
-                <div class="sheet-stats">
-                  <div class="sheet-stat">今日着手<strong>12</strong></div>
-                  <div class="sheet-stat">期限超過<strong>15</strong></div>
-                  <div class="sheet-stat">確認待ち<strong>3</strong></div>
-                </div>
-                <div class="sheet-row head"><span>タスク</span><span>担当</span><span>状態</span></div>
-                <div class="sheet-row"><span>前日リマインドを投稿</span><span>運営担当</span><span>未着手</span></div>
-                <div class="sheet-row"><span>参加者リストを確認</span><span>運営担当</span><span>進行中</span></div>
-                <div class="sheet-row"><span>アンケートを集計</span><span>運営管理</span><span>確認待ち</span></div>
+          <button class="sample-card" type="button" data-modal-target="helpdesk-sample">
+            <div class="sample-thumb image contain">
+              <img src="assets/helpdesk-dashboard.png" alt="社内ヘルプデスク問い合わせ管理ダッシュボードの画面">
+            </div>
+            <div class="sample-body">
+              <p class="eyebrow">AI</p>
+              <h3>社内ヘルプデスク｜問い合わせ管理ダッシュボード</h3>
+              <p>社内から届く問い合わせを一元管理し、対応状況や優先順位を確認できるダッシュボードです。</p>
+              <div class="sample-meta">
+                <span class="sample-tag">AI活用</span>
+                <span class="sample-tag">問い合わせ管理</span>
+                <span class="sample-tag">ダッシュボード</span>
+              </div>
+              <span class="sample-open">詳細を見る</span>
+            </div>
+          </button>
+
+          <button class="sample-card" type="button" data-modal-target="sheet-sample">
+            <div class="sample-thumb image contain">
+              <img src="assets/bloom-dashboard.png" alt="運営管理表の実画面">
+            </div>
+            <div class="sample-body">
+              <p class="eyebrow">GOOGLE SHEETS</p>
+              <h3>運営管理表</h3>
+              <p>毎月繰り返す運営業務を、担当者が変わっても迷わず進められるよう整えた管理表です。</p>
+              <div class="sample-meta">
+                <span class="sample-tag">Google Sheets</span>
+                <span class="sample-tag">タスク管理</span>
+                <span class="sample-tag">ダッシュボード</span>
+              </div>
+              <span class="sample-open">詳細を見る</span>
+            </div>
+          </button>
+
+          <button class="sample-card" type="button" data-modal-target="notion-sample">
+            <div class="sample-thumb image">
+              <img src="assets/bloom-base.png" alt="コミュニティ運営ワークスペースの画面">
+            </div>
+            <div class="sample-body">
+              <p class="eyebrow">NOTION</p>
+              <h3>コミュニティ運営ワークスペース</h3>
+              <p>イベント運営に必要な情報・タスク・マニュアルをNotionにまとめた自主制作サンプルです。</p>
+              <div class="sample-meta">
+                <span class="sample-tag">Notion</span>
+                <span class="sample-tag">運営管理</span>
+                <span class="sample-tag">テンプレート</span>
+              </div>
+              <span class="sample-open">詳細を見る</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="sample-modal" id="notion-sample" role="dialog" aria-modal="true" aria-labelledby="notion-sample-title" aria-hidden="true">
+          <div class="modal-card">
+            <button class="modal-close" type="button" aria-label="閉じる">×</button>
+            <div class="modal-grid">
+              <div class="work-visual image">
+                <img src="assets/bloom-base.png" alt="コミュニティ運営ワークスペースの画面">
+              </div>
+              <div class="work-copy">
+                <p class="eyebrow">NOTION</p>
+                <h3 id="notion-sample-title">コミュニティ運営ワークスペース</h3>
+                <p>月例勉強会や交流イベントを継続的に運営する想定で、Notionを使った管理システムを制作しました。</p>
+                <ul>
+                  <li>イベントごとの準備・進捗管理</li>
+                  <li>繰り返し使えるイベントテンプレート</li>
+                  <li>運営マニュアルの一元管理</li>
+                  <li>担当者・期限・関連資料の整理</li>
+                  <li>引き継ぎやすさを考慮した設計</li>
+                </ul>
+                <a class="button" href="https://app.notion.com/p/Bloom-Base-39be7bce56328133858ad8133c87706d" target="_blank" rel="noopener noreferrer">サンプルを見る</a>
+                <p class="small-note">※架空のコミュニティを想定した自主制作です。</p>
               </div>
             </div>
-            <div class="work-copy">
-              <p class="eyebrow">GOOGLE SHEETS / TASK MANAGEMENT</p>
-              <h3>Bloom Base｜運営管理表</h3>
-              <p>担当者が変わっても迷わず動ける状態を目指し、毎月繰り返す運営業務を管理できるスプレッドシートを制作しました。</p>
-              <ul>
-                <li>毎月コピーして使える原本シート</li>
-                <li>開始予定日・期限・優先度・進捗の管理</li>
-                <li>資料リンクを一元管理するマスタ</li>
-                <li>今日の着手・期限超過を確認できるダッシュボード</li>
-                <li>新人向けオンボーディングと運用ルール</li>
-              </ul>
-              <a class="button" href="https://docs.google.com/spreadsheets/d/12DFkEiid3wITBHiY_RUmT6Xzt5CnnpSMqpLCHlL81tw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">サンプルを見る</a>
-              <p class="small-note">※架空のコミュニティを想定した自主制作です。</p>
+          </div>
+        </div>
+
+        <div class="sample-modal" id="sheet-sample" role="dialog" aria-modal="true" aria-labelledby="sheet-sample-title" aria-hidden="true">
+          <div class="modal-card">
+            <button class="modal-close" type="button" aria-label="閉じる">×</button>
+            <div class="modal-grid">
+              <div class="work-visual image contain">
+                <img src="assets/bloom-dashboard.png" alt="運営管理表の実画面">
+              </div>
+              <div class="work-copy">
+                <p class="eyebrow">GOOGLE SHEETS</p>
+                <h3 id="sheet-sample-title">運営管理表</h3>
+                <p>担当者が変わっても迷わず動ける状態を目指し、毎月繰り返す運営業務を管理できるスプレッドシートを制作しました。</p>
+                <ul>
+                  <li>毎月コピーして使える原本シート</li>
+                  <li>開始予定日・期限・優先度・進捗の管理</li>
+                  <li>資料リンクを一元管理するマスタ</li>
+                  <li>今日の着手・期限超過を確認できるダッシュボード</li>
+                  <li>新人向けオンボーディングと運用ルール</li>
+                </ul>
+                <a class="button" href="https://docs.google.com/spreadsheets/d/12DFkEiid3wITBHiY_RUmT6Xzt5CnnpSMqpLCHlL81tw/edit?usp=sharing" target="_blank" rel="noopener noreferrer">サンプルを見る</a>
+                <p class="small-note">※架空のコミュニティを想定した自主制作です。</p>
+              </div>
             </div>
-          </article>
+          </div>
+        </div>
+
+        <div class="sample-modal" id="helpdesk-sample" role="dialog" aria-modal="true" aria-labelledby="helpdesk-sample-title" aria-hidden="true">
+          <div class="modal-card">
+            <button class="modal-close" type="button" aria-label="閉じる">×</button>
+            <div class="modal-grid">
+              <div class="work-visual image contain">
+                <img src="assets/helpdesk-dashboard.png" alt="社内ヘルプデスク問い合わせ管理ダッシュボードの画面">
+              </div>
+              <div class="work-copy">
+                <p class="eyebrow">AI</p>
+                <h3 id="helpdesk-sample-title">社内ヘルプデスク｜問い合わせ管理ダッシュボード</h3>
+                <p>社内から届く問い合わせを一元管理し、対応状況や優先順位を確認できるダッシュボードを制作しました。AIを活用し、問い合わせ内容の整理や対応判断をサポートします。</p>
+                <ul>
+                  <li>問い合わせ内容を一覧で管理</li>
+                  <li>緊急度・優先度・対応期限の見える化</li>
+                  <li>担当者・対応状況・確認待ちの管理</li>
+                  <li>未対応・期限超過をダッシュボードで確認</li>
+                </ul>
+                <a class="button" href="https://miku-yo.github.io/helpdesk-dashboard/" target="_blank" rel="noopener noreferrer">デモを見る</a>
+                <p class="small-note">※架空の問い合わせデータを使用した自主制作です。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sample-modal" id="discord-sample" role="dialog" aria-modal="true" aria-labelledby="discord-sample-title" aria-hidden="true">
+          <div class="modal-card">
+            <button class="modal-close" type="button" aria-label="閉じる">×</button>
+            <div class="modal-grid">
+              <div class="work-visual image contain">
+                <img src="assets/discord-notify-thumb.png" alt="GoogleフォームとGmailをDiscordへ自動通知する仕組みの構成図">
+              </div>
+              <div class="work-copy">
+                <p class="eyebrow">GAS / DISCORD</p>
+                <h3 id="discord-sample-title">フォーム・Gmail → Discord 自動通知</h3>
+                <p>講師業のクライアント向けに、Googleフォームの回答と、タグで指定したGmailのみをDiscordへ自動通知する仕組みを構築しました。外部の有料連携サービスは使わず、Discord Webhook と Google Apps Script のみで運用できる構成です。</p>
+                <ul>
+                  <li>Googleフォーム送信時の即時通知</li>
+                  <li>Gmailはタグ指定のものだけ通知</li>
+                  <li>二重通知防止の処理済みラベルを設定</li>
+                  <li>ロールメンションに対応</li>
+                  <li>通知とあわせて管理用スプレッドシートへ記録</li>
+                </ul>
+                <p class="small-note">毎日の巡回確認を減らし、最低でも約10分/日の削減を見込んだ業務効率化です。</p>
+                <p class="small-note">※実画面が掲載不可の為、公開用に構成図化しました。</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -492,16 +638,16 @@
             <ul><li>タスク・スケジュール管理</li><li>業務フローの整理</li><li>管理表・マニュアル作成</li><li>情報整理・改善提案</li></ul>
           </article>
           <article class="card solid">
+            <h3>AI・ツール活用</h3>
+            <ul><li>AIを活用した文章・資料作成</li><li>Notion・スプレッドシート整備</li><li>定型業務のテンプレート化</li><li>業務効率化のサポート（GASなど）</li></ul>
+          </article>
+          <article class="card solid">
             <h3>バックオフィス支援</h3>
             <ul><li>経理・労務関連のデータ整理</li><li>勤怠確認・給与計算補助</li><li>請求書作成・入出金確認</li><li>資料・文書・議事録作成</li></ul>
           </article>
           <article class="card solid">
             <h3>運営サポート</h3>
             <ul><li>講座・イベントの準備、進行管理</li><li>申込フォーム・案内文の作成</li><li>スケジュール調整・リマインド</li><li>顧客対応の一次返信</li></ul>
-          </article>
-          <article class="card solid">
-            <h3>AI・ツール活用</h3>
-            <ul><li>AIを活用した文章・資料作成</li><li>Notion・スプレッドシート整備</li><li>定型業務のテンプレート化</li><li>業務効率化のサポート（GASなど）</li></ul>
           </article>
         </div>
         <div class="solution"><p>上記以外も、現在の業務やお困りごとを伺ったうえで、対応方法をご提案します。</p></div>
@@ -569,16 +715,12 @@
       </div>
     </section>
 
-    <!-- 公開後、下の GOOGLE_FORM_URL_HERE を実際のGoogleフォームURLに差し替えてください -->
     <section class="contact" id="contact">
       <div class="wrap">
         <div class="contact-box">
           <h2>まずは、お気軽にご相談ください。</h2>
           <p>ポートフォリオをご覧いただきありがとうございます。「何を任せられるか、まだ整理できていない」という段階でも大丈夫です。Googleフォームから現在のお困りごとをお送りください。必要なサポート内容を一緒に整理いたします。</p>
-          <div class="contact-actions">
-            <a class="button" href="https://forms.gle/qGtS92byJofqRH3Q6" target="_blank" rel="noopener noreferrer">Googleフォームで相談する</a>
-
-          </div>
+          <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdNeF3Q0_Hl9FY0aCmZoMAJR3YDH5Dg3up3QC7lqr6Nu-EwEQ/viewform" target="_blank" rel="noopener noreferrer">Googleフォームで相談する</a>
         </div>
       </div>
     </section>
@@ -587,5 +729,40 @@
   <footer>
     <div class="wrap">© 2026 miku support</div>
   </footer>
+  <script>
+    const sampleButtons = document.querySelectorAll("[data-modal-target]");
+    const sampleModals = document.querySelectorAll(".sample-modal");
+
+    const closeSampleModal = () => {
+      sampleModals.forEach((modal) => {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+      });
+      document.body.classList.remove("modal-open");
+    };
+
+    sampleButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const modal = document.getElementById(button.dataset.modalTarget);
+        if (!modal) return;
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        modal.querySelector(".modal-close")?.focus();
+      });
+    });
+
+    sampleModals.forEach((modal) => {
+      modal.addEventListener("click", (event) => {
+        if (event.target === modal || event.target.closest(".modal-close")) {
+          closeSampleModal();
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeSampleModal();
+    });
+  </script>
 </body>
 </html>
