@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="業務を整え、事業を支えるオンライン秘書">
-  <title>みく｜業務を整え、事業を支えるオンライン秘書</title>
+  <meta name="description" content="やりたいことを、一緒に形にする。横井みくの実務事例とご相談いただけること。">
+  <title>横井みく｜やりたいことを、一緒に形にする。</title>
   <style>
     :root {
       --ink: #24322d;
@@ -280,6 +280,17 @@
       .work-visual { min-height: 230px; }
       .contact-box { padding: 48px 22px; }
     }
+
+    .case p { margin: 0; color: var(--muted); font-size: .93rem; }
+    .featured-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .featured-work .case { box-shadow: 0 12px 34px rgba(45,70,58,.08); }
+    .sample-thumb { box-sizing: border-box; width: 100%; flex: 0 0 220px; min-height: 0; overflow: hidden; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+    .sample-thumb.image img { min-width: 0; min-height: 0; object-fit: contain; }
+    .sample-body .eyebrow { white-space: normal; }
+    @media (max-width: 760px) {
+      .featured-work { grid-template-columns: 1fr; }
+    }
+    .keep-together { white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -288,7 +299,7 @@
       <a class="logo" href="#top">miku support</a>
       <div class="nav-items">
         <a class="nav-link" href="#strengths">選ばれる理由</a>
-        <a class="nav-link" href="#works">制作事例</a>
+        <a class="nav-link" href="#works">実務事例・制作サンプル</a>
         <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdNeF3Q0_Hl9FY0aCmZoMAJR3YDH5Dg3up3QC7lqr6Nu-EwEQ/viewform" target="_blank" rel="noopener noreferrer">ご相談はこちら →</a>
       </div>
     </nav>
@@ -298,13 +309,11 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <p class="eyebrow">ONLINE SECRETARY &amp; BUSINESS SUPPORT</p>
-          <h1>業務を整え、<br><span>事業を支える</span><br>オンライン秘書。</h1>
-          <p class="lead">個人事業主・中小企業の方を対象に、バックオフィス業務や運営を<br>サポートしています。依頼された作業を代行するだけでなく、散らばった情報やタスクを整理し、業務がスムーズに回る仕組みづくりまで対応します。</p>
-          <p class="hero-note">任せて終わりではなく、一緒に整理し、より進めやすい形へ。</p>
+          <h1>やりたいことを、<br><span>一緒に形にする。</span></h1>
+          <p class="lead">新しい企画を始めたい。今のサービスをもっと届けたい。でも、日々の事務や運営で手いっぱい。そんなときに、何を任せるか、何から進めるかを一緒に考えます。日々の実務を引き受けながら、講座やイベントの企画、告知・申込の準備、当日の進行、実施後の改善まで、一緒に進めます。</p>
           <div class="actions">
-            <a class="button" href="https://docs.google.com/forms/d/e/1FAIpQLSdNeF3Q0_Hl9FY0aCmZoMAJR3YDH5Dg3up3QC7lqr6Nu-EwEQ/viewform" target="_blank" rel="noopener noreferrer">相談する</a>
-            <a class="button secondary" href="#service">できること</a>
+            <a class="button" href="#works">事例を見る</a>
+            <a class="button secondary" href="#contact">相談する</a>
           </div>
         </div>
         <div class="portrait">
@@ -315,92 +324,73 @@
 
     <section class="soft" id="service">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">DOES THIS SOUND FAMILIAR?</p>
-          <h2>このようなお悩みは<br>ありませんか？</h2>
-          <p>目の前の仕事は回っている。でも、確認・連絡・入力・管理に追われて、本当に進めたいことが<br>後回しになってしまう。そんな状態を、業務の整理と実務サポートで軽くしていきます。</p>
-        </div>
+        <div class="section-head"><h2>やりたいことはある。でも、<span class="keep-together">手が回らない。</span></h2></div>
         <div class="troubles">
-          <div class="trouble"><span class="check">✓</span><p>日々の業務に追われ、本来取り組みたい仕事が後回しになっている</p></div>
-          <div class="trouble"><span class="check">✓</span><p>タスクや情報が散らばり、抜け漏れや確認の手間が増えている</p></div>
-          <div class="trouble"><span class="check">✓</span><p>業務を任せたいけれど、何から切り出せばよいか分からない</p></div>
+          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>新しい講座や企画のアイデアはあるけれど、何から手をつけるか決められずにいる。</p></div>
+          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>今のサービスをもっと届けたいけれど、日々の連絡や運営に追われ、告知や申込の流れを見直す時間が取れない。</p></div>
+          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>誰かに任せたいけれど、何を渡せばいいか整理する時間もなく、結局自分で抱えている。</p></div>
         </div>
-<br><br>
-        <div class="after-intro">
-          <p class="eyebrow">AFTER SUPPORT</p>
-          <h3>ご依頼後は、こんな状態を目指します。</h3>
-          <p>単に作業を代行するだけでなく、「誰が・いつ・何をするか」が見える状態に整え、<br>安心して本業に集中できる時間を増やします。</p>
-        </div>
-
+        <div class="after-intro"><h3>ご依頼後は、こんな状態を目指します。</h3></div>
         <div class="after-grid">
           <article class="after-card">
             <div class="state-box before">
               <span class="state-label before">BEFORE</span>
-              <h4>頭の中だけでタスクを抱えている</h4>
-              <p>やること・確認すること・依頼したことが散らばり、いつも何かを気にしている状態。</p>
+              <h4>企画がアイデアのまま止まっている</h4>
+              <p>やりたいことはあるけれど、最初の一歩が決まらない。</p>
             </div>
-            <div class="state-arrow">↓</div>
+            <div class="state-arrow" aria-hidden="true">↓</div>
             <div class="state-box after">
               <span class="state-label after">AFTER</span>
-              <h4>次にやることが見える形に整理される</h4>
-              <p>管理表・チェックリスト・進行フローに落とし込み、抜け漏れの不安を減らします。</p>
+              <h4>何から始めるかが決まり、準備が動き出す</h4>
+              <p>企画の目的や優先順位を一緒に整理し、準備に必要なことを具体化します。</p>
             </div>
           </article>
           <article class="after-card">
             <div class="state-box before">
               <span class="state-label before">BEFORE</span>
-              <h4>細かな確認・入力・連絡に時間を取られる</h4>
-              <p>日程調整、リマインド、請求・勤怠まわりの確認などで、本来の仕事が後回しに。</p>
+              <h4>告知や申込の流れを見直したいけれど、手が回らない</h4>
+              <p>日々の対応で一日が終わり、気になっているところもそのままになっている。</p>
             </div>
-            <div class="state-arrow">↓</div>
+            <div class="state-arrow" aria-hidden="true">↓</div>
             <div class="state-box after">
               <span class="state-label after">AFTER</span>
-              <h4>任せられる業務が増え、本業に戻れる</h4>
-              <p>日々の細かな実務を切り出し、作業に追われる時間を減らしていきます。</p>
+              <h4>気になっていたところから、改善に着手できる</h4>
+              <p>告知から申込までの流れを一緒に見直し、どこから変えるかを決めて、案内文やフォームの修正まで進めます。</p>
             </div>
           </article>
           <article class="after-card">
             <div class="state-box before">
               <span class="state-label before">BEFORE</span>
-              <h4>毎回ゼロから説明・対応している</h4>
-              <p>やり方が人や記憶に頼っていて、誰かに任せるたびに説明や確認が発生する。</p>
+              <h4>何をどう渡せばいいか考える余裕がなく、自分で抱えている</h4>
+              <p>連絡や日程調整、請求まわりの作業を、その都度自分で対応している。</p>
             </div>
-            <div class="state-arrow">↓</div>
+            <div class="state-arrow" aria-hidden="true">↓</div>
             <div class="state-box after">
               <span class="state-label after">AFTER</span>
-              <h4>人に任せても回る仕組みが残る</h4>
-              <p>マニュアル化・テンプレート化・ツール活用まで整え、続けやすい運用にします。</p>
+              <h4>日々の実務を任せて、次に進めたいことに時間を使える</h4>
+              <p>普段の仕事の流れを一緒に確認し、任せられるところから引き受けます。続けて任せられるよう、確認が必要な場面や進め方もすり合わせます。</p>
             </div>
           </article>
         </div>
-
-        <div class="after-note">
-          まずは「何を任せられるか分からない」という段階でも大丈夫です。現状を一緒にほどきながら、手放せる業務を見つけていきます。
-        </div>
+        <div class="after-note">「こんなことをやりたい」という段階からご相談ください。何を任せると前に進めそうか、どこから始めるかを一緒に考えます。</div>
       </div>
     </section>
 
     <section id="strengths">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">WHY WORK WITH ME</p>
-          <h2>選ばれる理由</h2>
-        </div>
+        <div class="section-head"><h2>選ばれる理由</h2></div>
         <div class="cards">
           <article class="card solid">
-            <span class="number">01</span>
-            <h3>業務を整理し、進め方まで考えます</h3>
-            <p>依頼された作業だけでなく、目的や現状を確認し、より進めやすい方法をご提案します。</p>
+            <h3>何から進めるか、一緒に考える</h3>
+            <p>やりたいことを聞き、何から始めるか、何を任せるかを一緒に決めます。</p>
           </article>
           <article class="card solid">
-            <span class="number">02</span>
-            <h3>バックオフィス実務10年以上</h3>
-            <p>総務・労務・経理、ひとり事務、社労士事務所での経験を活かし、正確性が求められる業務にも対応します。</p>
+            <h3>日々の事務も、企画の実務も担う</h3>
+            <p>バックオフィス実務10年以上。日々の事務から、講座やイベントの告知・申込準備、進行管理まで担います。</p>
           </article>
           <article class="card solid">
-            <span class="number">03</span>
-            <h3>丁寧かつスピーディーに対応</h3>
-            <p>早めの返信と先回りした確認を心がけ、「安心して任せられる」と評価をいただいています。</p>
+            <h3>次回も使える形に整える</h3>
+            <p>進める中で見つけた改善点を管理表や手順に落とし込み、次回の準備や引き継ぎをしやすくします。</p>
           </article>
         </div>
       </div>
@@ -408,41 +398,19 @@
 
     <section class="white" id="results">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">SUPPORT EXPERIENCE</p>
-          <h2>サポート実績</h2>
-          <p>個人事業主様・中小企業様を中心に、バックオフィス業務から運営サポートまで<br>継続して担当しています。</p>
-        </div>
+        <div class="section-head"><h2>これまでに携わった仕事</h2></div>
         <div class="case-grid">
           <article class="case">
-            <span class="case-label">運営支援</span>
-            <h3>スクール・コミュニティ運営</h3>
-            <ul>
-              <li>イベント・YouTubeライブの準備、<br>進行管理</li>
-              <li>申込フォーム、告知画像、案内文作成</li>
-              <li>Webサイト・SNSの更新</li>
-              <li>企画の壁打ち、タスク整理、改善提案</li>
-            </ul>
+            <h3>講座・イベントの企画と運営</h3>
+            <p>企画の壁打ちや進め方の整理から、告知・申込準備、イベントやライブの進行管理まで携わってきました。</p>
           </article>
           <article class="case">
-            <span class="case-label">バックオフィス</span>
-            <h3>企業の事務・管理業務</h3>
-            <ul>
-              <li>勤怠データの確認・整理</li>
-              <li>給与計算サポート</li>
-              <li>請求書発行、入出金確認</li>
-              <li>売上・経費データ、社内資料の整理</li>
-            </ul>
+            <h3>日々の事務と業務管理</h3>
+            <p>勤怠や請求、入出金の確認を担当。売上・経費データや社内資料も、必要なときに確認できるよう整理してきました。</p>
           </article>
           <article class="case">
-            <span class="case-label">情報発信</span>
-            <h3>コンテンツ制作支援</h3>
-            <ul>
-              <li>Instagram投稿・告知物の作成</li>
-              <li>YouTube・ショート動画の制作補助</li>
-              <li>動画編集</li>
-              <li>投稿データの記録・整理</li>
-            </ul>
+            <h3>業務の仕組みづくり</h3>
+            <p>コンサル業のクライアント向けに、フォームの申込内容をもとに返信メールの文面を自動作成。リマインドメールも、日付や企画内容に合わせて作成できるようにしました。</p>
           </article>
         </div>
       </div>
@@ -451,9 +419,19 @@
     <section class="soft" id="works">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">PORTFOLIO SAMPLE</p>
-          <h2>制作サンプル</h2>
-          <p>実務経験をもとに、業務整理・運営管理を想定したサンプルを制作しています。</p>
+          <h2>実務事例・制作サンプル</h2>
+        </div>
+        <div class="featured-work">
+          <article class="case">
+            <span class="case-label">クライアント事例</span>
+            <h3>申込後の返信・リマインドを仕組み化</h3>
+            <p>コンサル業のクライアント向けに、フォームの申込内容をもとに返信メールの文面を自動作成。リマインドメールも、日付や企画内容に合わせて作成できるようにしました。</p>
+          </article>
+          <article class="case">
+            <span class="case-label">運営支援の実績</span>
+            <h3>スクール・コミュニティの企画と運営</h3>
+            <p>企画の壁打ちで進め方を整理し、告知画像や案内文、申込フォームを作成。イベントやYouTubeライブの準備・進行管理にも携わってきました。</p>
+          </article>
         </div>
         <div class="work-list">
           <button class="sample-card" type="button" data-modal-target="discord-sample">
@@ -461,7 +439,7 @@
               <img src="assets/discord-notify-thumb.png" alt="GoogleフォームとGmailをDiscordへ自動通知する仕組みの構成図">
             </div>
             <div class="sample-body">
-              <p class="eyebrow">GAS / DISCORD</p>
+              <p class="eyebrow">クライアント事例 · GAS / Discord</p>
               <h3>フォーム・Gmail → Discord 自動通知</h3>
               <p>講師業のクライアント向けに、フォーム回答とタグ指定したGmailだけをDiscordへ通知する仕組みを構築しました。</p>
               <div class="sample-meta">
@@ -478,7 +456,7 @@
               <img src="assets/helpdesk-dashboard.png" alt="社内ヘルプデスク問い合わせ管理ダッシュボードの画面">
             </div>
             <div class="sample-body">
-              <p class="eyebrow">AI</p>
+              <p class="eyebrow">自主制作 · AI</p>
               <h3>社内ヘルプデスク｜問い合わせ管理ダッシュボード</h3>
               <p>社内から届く問い合わせを一元管理し、対応状況や優先順位を確認できるダッシュボードです。</p>
               <div class="sample-meta">
@@ -495,7 +473,7 @@
               <img src="assets/bloom-dashboard.png" alt="運営管理表の実画面">
             </div>
             <div class="sample-body">
-              <p class="eyebrow">GOOGLE SHEETS</p>
+              <p class="eyebrow">自主制作 · Google Sheets</p>
               <h3>運営管理表</h3>
               <p>毎月繰り返す運営業務を、担当者が変わっても迷わず進められるよう整えた管理表です。</p>
               <div class="sample-meta">
@@ -512,7 +490,7 @@
               <img src="assets/bloom-base.png" alt="コミュニティ運営ワークスペースの画面">
             </div>
             <div class="sample-body">
-              <p class="eyebrow">NOTION</p>
+              <p class="eyebrow">自主制作 · Notion</p>
               <h3>コミュニティ運営ワークスペース</h3>
               <p>イベント運営に必要な情報・タスク・マニュアルをNotionにまとめた自主制作サンプルです。</p>
               <div class="sample-meta">
@@ -628,43 +606,31 @@
 
     <section id="services">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">SERVICES</p>
-          <h2>対応可能な業務</h2>
-        </div>
-        <div class="cards two">
+        <div class="section-head"><h2>ご相談いただけること</h2></div>
+        <div class="cards">
           <article class="card solid">
-            <h3>業務整理・進行管理</h3>
-            <ul><li>タスク・スケジュール管理</li><li>業務フローの整理</li><li>管理表・マニュアル作成</li><li>情報整理・改善提案</li></ul>
+            <h3>企画を考え、実行する</h3>
+            <p>講座やイベントの壁打ち、優先順位の整理、告知・申込準備、当日の進行管理。</p>
           </article>
           <article class="card solid">
-            <h3>AI・ツール活用</h3>
-            <ul><li>AIを活用した文章・資料作成</li><li>Notion・スプレッドシート整備</li><li>定型業務のテンプレート化</li><li>業務効率化のサポート（GASなど）</li></ul>
+            <h3>日々の実務を任せる</h3>
+            <p>日程調整、問い合わせの一次対応、請求書作成・入出金確認、勤怠データの整理。</p>
           </article>
           <article class="card solid">
-            <h3>バックオフィス支援</h3>
-            <ul><li>経理・労務関連のデータ整理</li><li>勤怠確認・給与計算補助</li><li>請求書作成・入出金確認</li><li>資料・文書・議事録作成</li></ul>
-          </article>
-          <article class="card solid">
-            <h3>運営サポート</h3>
-            <ul><li>講座・イベントの準備、進行管理</li><li>申込フォーム・案内文の作成</li><li>スケジュール調整・リマインド</li><li>顧客対応の一次返信</li></ul>
+            <h3>繰り返す業務を仕組みにする</h3>
+            <p>管理表や手順書の作成、案内文のテンプレート化、フォーム回答を使ったメール文面作成の自動化。</p>
           </article>
         </div>
-        <div class="solution"><p>上記以外も、現在の業務やお困りごとを伺ったうえで、対応方法をご提案します。</p></div>
       </div>
     </section>
 
     <section class="soft" id="voices">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">CLIENT VOICES</p>
-          <h2>お客様の声</h2>
-          <p class="voice-intro">継続してご依頼いただいているお客様から、対応の速さや丁寧さ、<br class="pc-only">先回りしたサポートについて評価をいただいています。</p>
-        </div>
+        <div class="section-head"><h2>お客様の声</h2></div>
         <div class="voices">
-          <article class="voice"><p>「返信や対応が早く、安心して任せられる」</p><small>スクール運営者</small></article>
-          <article class="voice"><p>「細かな部分まで気づき、先回りして対応してくれる」</p><small>個人事業主</small></article>
           <article class="voice"><p>「相談しながら一緒に進められるので心強い」</p><small>企業ご担当者</small></article>
+          <article class="voice"><p>「細かな部分まで気づき、先回りして対応してくれる」</p><small>個人事業主</small></article>
+          <article class="voice"><p>「返信や対応が早く、安心して任せられる」</p><small>スクール運営者</small></article>
         </div>
       </div>
     </section>
@@ -672,19 +638,12 @@
     <section id="about">
       <div class="wrap about">
         <div>
-          <p class="eyebrow">PROFILE</p>
-          <h2>表に立つ人が、<br>力を発揮できるように。</h2>
+          <p class="eyebrow">プロフィール</p>
+          <h2>その人にしか<span class="keep-together">できない仕事に、</span><br>時間を。</h2>
         </div>
         <div class="about-text">
-          <p>愛知県在住。2児の母。表に立つ人が力を発揮できるよう、業務や環境を整えるサポートが得意です。</p>
-          <p>製造業や社労士事務所などで、総務・労務・経理を中心に10年以上バックオフィス業務を経験。約250名分の勤怠管理・給与計算や、ひとり事務として経理・総務・営業事務を幅広く担当してきました。</p>
-          <p>現在はオンライン秘書として、個人事業主・中小企業のバックオフィス支援、進行管理、運営サポート、業務改善に携わっています。</p>
-          <div class="career">
-            <div class="career-item"><strong>製造業：</strong>総務・労務業務、約250名分の勤怠管理・給与計算</div>
-            <div class="career-item"><strong>社会保険労務士事務所：</strong>顧問先の給与計算・社会保険手続き<br>※現在は有資格者の独占業務は対応できません</div>
-            <div class="career-item"><strong>印刷会社：</strong>経理を中心に総務・労務・営業事務を担当</div>
-            <div class="career-item"><strong>現在：</strong>オンラインでのバックオフィス・運営支援</div>
-          </div>
+          <p>製造業や社労士事務所などで、総務・労務・経理を中心に10年以上経験しました。約250名分の勤怠管理・給与計算や、ひとり事務として経理・総務・営業事務を幅広く担当してきました。</p>
+          <p>今は、個人事業主や中小企業の方と、次にやりたいことや日々の仕事の進め方を一緒に考えています。事務や運営の実務を担いながら、新しい企画の準備や、繰り返す業務の仕組みづくりまで関わっています。</p>
         </div>
       </div>
     </section>
