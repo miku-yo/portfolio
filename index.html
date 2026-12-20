@@ -291,6 +291,33 @@
       .featured-work { grid-template-columns: 1fr; }
     }
     .keep-together { white-space: nowrap; }
+    .hero-role { margin: 0 0 14px; color: var(--green-dark); font-size: clamp(1.5rem, 2.5vw, 1.75rem); font-weight: 800; line-height: 1.4; }
+    .hero-target { color: var(--green-dark); font-weight: 700; margin-bottom: 12px; }
+    .hero-detail { margin-top: 0; }
+    .photo-card, .result-card { padding: 0; overflow: hidden; }
+    .photo-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .photo-body, .result-body { padding: 25px 28px 30px; }
+    .result-image-placeholder { display: grid; place-items: center; aspect-ratio: 3 / 2; background: var(--sage-light); color: var(--muted); font-size: .85rem; text-align: center; padding: 20px; }
+    .result-card .result-metric { margin: 12px 0 16px; line-height: 1.6; color: var(--green-dark); }
+    .result-metric strong { font-size: clamp(1.45rem, 2vw, 1.85rem); font-weight: 800; }
+    .result-card .metric-note { margin-top: 10px; font-size: .78rem; }
+    .voice { display: flex; flex-direction: column; }
+    .voice h3 { font-size: 1.05rem; color: var(--green-dark); margin: 0 0 14px; line-height: 1.6; }
+    .voice p { font-size: .93rem; color: var(--muted); font-weight: 400; margin-bottom: 20px; }
+    .voice small { display: block; margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; line-height: 1.7; }
+    @media (min-width: 901px) { .voice small { min-height: calc(5.1em + 15px); } }
+    @media (min-width: 901px) {
+      .after-grid { grid-template-rows: auto auto auto; }
+      .after-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+      .state-box { min-height: 0; }
+    }
+    @media (max-width: 760px) {
+      .photo-card img, .result-image-placeholder { aspect-ratio: 16 / 9; }
+    }
+    .result-visual { position: relative; }
+    .result-visual img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+    .image-caption { position: absolute; right: 8px; bottom: 8px; background: rgba(255,255,255,.9); border-radius: 5px; padding: 2px 7px; font-size: .68rem; color: var(--muted); }
+    @media (max-width: 760px) { .result-visual img { aspect-ratio: 16 / 9; } }
   </style>
 </head>
 <body>
@@ -309,8 +336,11 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
+          <p class="hero-role">事業運営サポート</p>
           <h1>やりたいことを、<br><span>一緒に形にする。</span></h1>
-          <p class="lead">新しい企画を始めたい。今のサービスをもっと届けたい。でも、日々の事務や運営で手いっぱい。そんなときに、何を任せるか、何から進めるかを一緒に考えます。日々の実務を引き受けながら、講座やイベントの企画、告知・申込の準備、当日の進行、実施後の改善まで、一緒に進めます。</p>
+          <p class="lead hero-target">事業をさらに伸ばしていきたい経営者・小規模事業者の方へ。</p>
+          <p class="lead hero-detail">事業が広がるにつれ、増えていく業務やタスク。新しい企画や改善に取り組みたいと思っていても、日々の実務で手いっぱいになっていませんか？</p>
+          <p class="lead hero-detail">業務の整理から日々の実務、企画の立案・実行まで。次に何をするかを一緒に考え、事業を前に進めるパートナーとして伴走します。</p>
           <div class="actions">
             <a class="button" href="#works">事例を見る</a>
             <a class="button secondary" href="#contact">相談する</a>
@@ -326,48 +356,48 @@
       <div class="wrap">
         <div class="section-head"><h2>やりたいことはある。でも、<span class="keep-together">手が回らない。</span></h2></div>
         <div class="troubles">
-          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>新しい講座や企画のアイデアはあるけれど、何から手をつけるか決められずにいる。</p></div>
-          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>今のサービスをもっと届けたいけれど、日々の連絡や運営に追われ、告知や申込の流れを見直す時間が取れない。</p></div>
-          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>誰かに任せたいけれど、何を渡せばいいか整理する時間もなく、結局自分で抱えている。</p></div>
+          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>新しい企画や事業拡大に取り組みたいけれど、日々の業務に追われている。</p></div>
+          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>チーム内の情報やタスクが散らばり、確認や指示出しに時間がかかっている。</p></div>
+          <div class="trouble"><span class="check" aria-hidden="true">✓</span><p>業務を任せたいけれど、何をどう任せるか整理できず、自分で抱えている。</p></div>
         </div>
         <div class="after-intro"><h3>ご依頼後は、こんな状態を目指します。</h3></div>
         <div class="after-grid">
           <article class="after-card">
             <div class="state-box before">
               <span class="state-label before">BEFORE</span>
-              <h4>企画がアイデアのまま止まっている</h4>
-              <p>やりたいことはあるけれど、最初の一歩が決まらない。</p>
+              <h4>新しい企画が思うように進まない</h4>
+              <p>日々の業務に追われ、次の企画に着手する時間が取れない。</p>
             </div>
             <div class="state-arrow" aria-hidden="true">↓</div>
             <div class="state-box after">
               <span class="state-label after">AFTER</span>
-              <h4>何から始めるかが決まり、準備が動き出す</h4>
+              <h4>優先順位が整理され、企画が動き出す</h4>
               <p>企画の目的や優先順位を一緒に整理し、準備に必要なことを具体化します。</p>
             </div>
           </article>
           <article class="after-card">
             <div class="state-box before">
               <span class="state-label before">BEFORE</span>
-              <h4>告知や申込の流れを見直したいけれど、手が回らない</h4>
-              <p>日々の対応で一日が終わり、気になっているところもそのままになっている。</p>
+              <h4>情報やタスクが散らばっている</h4>
+              <p>チーム内で進捗が分かりづらく、確認や指示出しに時間がかかる。</p>
             </div>
             <div class="state-arrow" aria-hidden="true">↓</div>
             <div class="state-box after">
               <span class="state-label after">AFTER</span>
-              <h4>気になっていたところから、改善に着手できる</h4>
-              <p>告知から申込までの流れを一緒に見直し、どこから変えるかを決めて、案内文やフォームの修正まで進めます。</p>
+              <h4>チーム全体の業務や進捗が見える</h4>
+              <p>情報や業務の流れを整理し、担当や進捗を確認しやすい形に整えます。</p>
             </div>
           </article>
           <article class="after-card">
             <div class="state-box before">
               <span class="state-label before">BEFORE</span>
-              <h4>何をどう渡せばいいか考える余裕がなく、自分で抱えている</h4>
+              <h4>日々の業務を自分で抱えている</h4>
               <p>連絡や日程調整、請求まわりの作業を、その都度自分で対応している。</p>
             </div>
             <div class="state-arrow" aria-hidden="true">↓</div>
             <div class="state-box after">
               <span class="state-label after">AFTER</span>
-              <h4>日々の実務を任せて、次に進めたいことに時間を使える</h4>
+              <h4>実務を任せ、事業の成長に時間を使える</h4>
               <p>普段の仕事の流れを一緒に確認し、任せられるところから引き受けます。続けて任せられるよう、確認が必要な場面や進め方もすり合わせます。</p>
             </div>
           </article>
@@ -380,17 +410,17 @@
       <div class="wrap">
         <div class="section-head"><h2>選ばれる理由</h2></div>
         <div class="cards">
-          <article class="card solid">
-            <h3>何から進めるか、一緒に考える</h3>
-            <p>やりたいことを聞き、何から始めるか、何を任せるかを一緒に決めます。</p>
+          <article class="card solid photo-card">
+            <img src="assets/strength-meeting.png" alt="オンライン会議で提案する手元のイメージ" loading="lazy">
+            <div class="photo-body"><h3>一緒に考え、自ら動く</h3><p>事業の目的や課題を理解し、必要なことを考え、提案から実行まで進めます。</p></div>
           </article>
-          <article class="card solid">
-            <h3>日々の事務も、企画の実務も担う</h3>
-            <p>バックオフィス実務10年以上。日々の事務から、講座やイベントの告知・申込準備、進行管理まで担います。</p>
+          <article class="card solid photo-card">
+            <img src="assets/strength-office.png" alt="パソコンで事務作業を行う手元のイメージ" loading="lazy">
+            <div class="photo-body"><h3>幅広い実務経験</h3><p>バックオフィス実務10年以上。日々の事務から企画・運営まで幅広く対応します。</p></div>
           </article>
-          <article class="card solid">
-            <h3>次回も使える形に整える</h3>
-            <p>進める中で見つけた改善点を管理表や手順に落とし込み、次回の準備や引き継ぎをしやすくします。</p>
+          <article class="card solid photo-card">
+            <img src="assets/strength-workflow.png" alt="デジタルのタスク管理画面を操作する手元のイメージ" loading="lazy">
+            <div class="photo-body"><h3>事業の成長に合わせて仕組みを整える</h3><p>業務フローや情報を整理し、チームで継続して運営できる仕組みをつくります。</p></div>
           </article>
         </div>
       </div>
@@ -400,17 +430,30 @@
       <div class="wrap">
         <div class="section-head"><h2>これまでに携わった仕事</h2></div>
         <div class="case-grid">
-          <article class="case">
-            <h3>講座・イベントの企画と運営</h3>
-            <p>企画の壁打ちや進め方の整理から、告知・申込準備、イベントやライブの進行管理まで携わってきました。</p>
+          <article class="case result-card">
+            <div class="result-visual"><img src="assets/result-event.png" alt="音楽イベントの受付・運営イメージ" loading="lazy"><span class="image-caption">イメージ</span></div>
+            <div class="result-body">
+              <h3>イベント企画・運営支援</h3>
+              <p class="result-metric"><strong>全6組・約40名</strong><br>の出演者</p>
+              <p>新しい形式での初開催となる音楽イベントに携わり、事前準備から当日の受付・進行サポートまで担当しました。</p>
+            </div>
           </article>
-          <article class="case">
-            <h3>日々の事務と業務管理</h3>
-            <p>勤怠や請求、入出金の確認を担当。売上・経費データや社内資料も、必要なときに確認できるよう整理してきました。</p>
+          <article class="case result-card">
+            <div class="result-visual"><img src="assets/result-office.png" alt="事務・業務管理のイメージ" loading="lazy"><span class="image-caption">イメージ</span></div>
+            <div class="result-body">
+              <h3>バックオフィス・業務管理</h3>
+              <p class="result-metric"><strong>実務経験10年以上</strong><br>約250名分の勤怠管理・給与計算</p>
+              <p>ひとり事務として経理・総務・営業事務を経験。現在は日々の実務や情報の整理、業務管理を通じて事業運営を支援しています。</p>
+            </div>
           </article>
-          <article class="case">
-            <h3>業務の仕組みづくり</h3>
-            <p>コンサル業のクライアント向けに、フォームの申込内容をもとに返信メールの文面を自動作成。リマインドメールも、日付や企画内容に合わせて作成できるようにしました。</p>
+          <article class="case result-card">
+            <div class="result-visual"><img src="assets/result-automation.png" alt="メール対応の自動化イメージ" loading="lazy"><span class="image-caption">イメージ</span></div>
+            <div class="result-body">
+              <h3>業務改善・仕組みづくり</h3>
+              <p class="result-metric"><strong>約12〜20時間</strong><br>の作業削減見込み</p>
+              <p>GASで申込内容や日程に応じたメール文面を自動作成。延べ17件の申込に対する102通分の返信・リマインド・アーカイブ案内を効率化しました。</p>
+              <p class="metric-note">※1通7〜12分の削減を想定した試算です。</p>
+            </div>
           </article>
         </div>
       </div>
@@ -608,18 +651,9 @@
       <div class="wrap">
         <div class="section-head"><h2>ご相談いただけること</h2></div>
         <div class="cards">
-          <article class="card solid">
-            <h3>企画を考え、実行する</h3>
-            <p>講座やイベントの壁打ち、優先順位の整理、告知・申込準備、当日の進行管理。</p>
-          </article>
-          <article class="card solid">
-            <h3>日々の実務を任せる</h3>
-            <p>日程調整、問い合わせの一次対応、請求書作成・入出金確認、勤怠データの整理。</p>
-          </article>
-          <article class="card solid">
-            <h3>繰り返す業務を仕組みにする</h3>
-            <p>管理表や手順書の作成、案内文のテンプレート化、フォーム回答を使ったメール文面作成の自動化。</p>
-          </article>
+          <article class="card solid"><h3>企画・事業運営</h3><ul><li>企画の壁打ち・実行支援</li><li>タスク・スケジュール管理</li><li>講座・イベントの運営</li></ul></article>
+          <article class="card solid"><h3>バックオフィス</h3><ul><li>メール・問い合わせ対応</li><li>請求書作成・入出金管理</li><li>資料作成・データ管理</li></ul></article>
+          <article class="card solid"><h3>業務改善・仕組みづくり</h3><ul><li>業務フローの整理</li><li>管理表・マニュアルの作成</li><li>AI・ツール活用による業務効率化</li></ul></article>
         </div>
       </div>
     </section>
@@ -628,9 +662,9 @@
       <div class="wrap">
         <div class="section-head"><h2>お客様の声</h2></div>
         <div class="voices">
-          <article class="voice"><p>「相談しながら一緒に進められるので心強い」</p><small>企業ご担当者</small></article>
-          <article class="voice"><p>「細かな部分まで気づき、先回りして対応してくれる」</p><small>個人事業主</small></article>
-          <article class="voice"><p>「返信や対応が早く、安心して任せられる」</p><small>スクール運営者</small></article>
+          <article class="voice"><h3>一人では大変だった事業運営も、安心して進められています。</h3><p>日々のサポートのおかげで、楽しみながら発信を続けられています。新しいサービスを始める際にも、たくさん手伝っていただき、一人では難しかったことを形にできました。もともと人に頼ることが苦手なのですが、安心して相談できる存在です。</p><small>コミュニティ運営のお客様<br>運営サポート</small></article>
+          <article class="voice"><h3>安心して仕事を任せられ、依頼以外の提案もいただけます。</h3><p>いつも迅速かつ丁寧に対応していただき、細やかな気遣いや柔軟な対応に大変助かっています。連絡も行き届いており、安心して仕事をお願いできます。依頼した業務以外にも提案をいただけるので、今後も継続してお願いしたいです。</p><small>エステ・飲食業を運営する企業<br>経理・労務支援<br>継続依頼20回｜ランサーズ評価より要約</small></article>
+          <article class="voice"><h3>期待以上のクオリティとスピーディーな対応。</h3><p>毎回、期待以上の取り組みをしていただき、とても満足しました。クオリティが高く、スピーディーに対応していただけました。</p><small>スクール運営のお客様<br>資料制作サポート<br>5回リピート｜ランサーズ評価より要約</small></article>
         </div>
       </div>
     </section>
@@ -658,7 +692,7 @@
             <li>Google Workspace<br>（ドキュメント・スプレッドシート・フォーム）</li>
             <li>Notion・Canva・CapCut</li>
             <li>Chatwork・Slack・Zoom・Google Chat</li>
-            <li>Claude Code・Codex・Cursor・ChatGPT など</li>
+            <li>Claude Code・Codex・ChatGPT など</li>
           </ul>
         </article>
         <article class="meta-box">
